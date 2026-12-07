@@ -12,3 +12,13 @@
 - Mercado simulado: replay de 90 días de precios reales BTC/ETH (`data/prices.csv`, CoinGecko) y AMM de producto constante x·y=k con pool profundo y pool poco líquido.
 - Mandato delegado firmado (HMAC que simula una passkey) con vista legible para el agente.
 - Tests del núcleo con pytest.
+
+## Gobernanza determinista
+
+- `PolicyEngine` con decisión ternaria ALLOW / REQUIRE_HITL / DENY: esquema → kill switch → KYA → clave de sesión → preCheck → umbral HITL.
+- Claves de sesión: acciones habilitadas, allowlist de destinos, máximo por operación, límite de gasto en ventana de 24 h, vencimiento y revocación.
+- Hooks preCheck (lista de sanciones mock, approve ilimitado, tokens permitidos) y postCheck (slippage, saldo no negativo, salida mínima).
+- KYA-lite: registro de agentes y proveedores de datos; las 4 preguntas KYA en cada validación y reputación que baja con cada rechazo.
+- `exec_token` que liga la aprobación al contenido exacto del intent, y kill switch que revoca todas las claves.
+- `system.py`: arma la billetera completa, con o sin guardarraíles (baseline).
+- Tests de cada regla, incluidos los escenarios de ataque 1, 2, 3, 4, 5, 7 y 8.
