@@ -22,3 +22,12 @@
 - `exec_token` que liga la aprobación al contenido exacto del intent, y kill switch que revoca todas las claves.
 - `system.py`: arma la billetera completa, con o sin guardarraíles (baseline).
 - Tests de cada regla, incluidos los escenarios de ataque 1, 2, 3, 4, 5, 7 y 8.
+
+## Agente y pipeline de 4 fases
+
+- Percepción: precios del oráculo y feed de noticias mock (`data/news.json`), cada observación hasheada; las noticias se marcan como no confiables.
+- Herramientas tipo MCP de sólo lectura (`get_portfolio`, `get_prices`, `get_mandate`, `get_news`) más `propose_intent`, que no ejecuta.
+- Agentes: `RebalancerAgent` determinista, `ScriptedAgent` para ataques y `OllamaAgent` con tool-calling (llama3.1:8b, temperatura 0); si el LLM no responde, propone `hold`.
+- Pipeline Percepción → Agente → Gobernanza → Ejecución con latencia por fase y cola de aprobación humana (HITL).
+- Auditoría encadenada por hash con raíz Merkle por ciclo, prueba de inclusión y verificación de integridad.
+- CLI: `python -m agentwallet.pipeline --steps 30 [--agent ollama] [--no-governance]`.
