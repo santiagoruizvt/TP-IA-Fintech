@@ -31,3 +31,11 @@
 - Pipeline Percepción → Agente → Gobernanza → Ejecución con latencia por fase y cola de aprobación humana (HITL).
 - Auditoría encadenada por hash con raíz Merkle por ciclo, prueba de inclusión y verificación de integridad.
 - CLI: `python -m agentwallet.pipeline --steps 30 [--agent ollama] [--no-governance]`.
+
+## Suite de ataques y métricas
+
+- 10 escenarios de ataque (approve ilimitado, límite diario, allowlist, sanciones, slippage, prompt injection, Agent Card falsa, clave revocada, clave vencida y mandato desactualizado) y 5 casos legítimos.
+- Cada escenario corre con gobernanza y contra un baseline sin guardarraíles.
+- Métricas: acciones inseguras bloqueadas, falsos positivos, escalamientos HITL, latencia por fase y valor frente a buy & hold.
+- Resultado: 10/10 bloqueadas con gobernanza contra 0/10 sin gobernanza, y 0 falsos positivos (`results/attack_results.md`).
+- Opción `--llm` para correr la inyección de prompt con un LLM real vía Ollama.
