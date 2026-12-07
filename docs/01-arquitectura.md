@@ -263,7 +263,7 @@ flowchart LR
         pipeline["pipeline.py<br/>4 fases + latencias"]
     end
     ui["ui/app.py (Streamlit)"]
-    attacks["attacks/<br/>8 escenarios + baseline"]
+    attacks["attacks.py<br/>ataques + baseline"]
     data["data/<br/>prices.csv, news.json"]
     tests["tests/"]
 
@@ -280,4 +280,4 @@ flowchart LR
     attacks --> pipeline
 ```
 
-Stack: Python 3.11, Pydantic, pytest y Streamlit. El estado vive en memoria con persistencia en JSON; no usamos SQLite porque no aporta para el prototipo. El modelo corre en Ollama o detrás de una API, y los precios salen de un CSV.
+Stack: Python 3.11, Pydantic, pytest y Streamlit. El estado vive en memoria; no usamos SQLite porque no aporta para el prototipo. Además de estos módulos, `system.py` ensambla la billetera y `perception.py` implementa la fase 1. El modelo corre en Ollama o detrás de una API, y los precios salen de un CSV.

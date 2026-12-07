@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agentwallet-sim"
-version = "0.1.0"
+version = "1.0.0"
 description = "Billetera agéntica simulada: la IA propone, la política dispone (TP IA aplicada a Fintech, FIUBA)"
 requires-python = ">=3.11"
 dependencies = [
