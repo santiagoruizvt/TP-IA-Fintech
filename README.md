@@ -18,4 +18,4 @@ Prototipo que **simula** una billetera agéntica (BTC, ETH, USDC). Un agente LLM
 
 ## Estado
 
-Ver [CHANGELOG.md](CHANGELOG.md).
+Ver [RELEASE_NOTES.md](RELEASE_NOTES.md) y las releases del repositorio (se generan al mergear cada PR con `#minor`/`#patch`).
