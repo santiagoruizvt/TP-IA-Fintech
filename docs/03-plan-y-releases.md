@@ -3,6 +3,21 @@
 La hoja de ruta original prevé 14 días. La entrega es el **miércoles 9/12/2026**, así que tenemos **7 días**.
 El criterio es mantener todos los **Must** de la tabla de trazabilidad, conservar los **Should** baratos y documentar como trabajo futuro lo que no entra.
 
+## Releases efectivas (actualizado el 07/12)
+
+El trabajo se concentró en el lunes 07/12. Las releases siguen el esquema del repo (`#minor` en el título del PR; el workflow asigna la versión):
+
+| Release | Rama | Contenido |
+|---|---|---|
+| v0.1.0 | `feat/nucleo-simulado` | Ledger, UserOperation/EntryPoint, AMM, precios reales, mandato firmado |
+| v0.2.0 | `feat/gobernanza` | PolicyEngine ternario, claves de sesión, hooks, KYA, `system.py` |
+| v0.3.0 | `feat/agente-pipeline` | Percepción, tools tipo MCP, agentes stub/Ollama, pipeline de 4 fases, auditoría Merkle |
+| v0.4.0 | `feat/suite-ataques` | 10 ataques + 5 legítimos, baseline y métricas |
+| v0.5.0 | `feat/ui-decodificador` | Decodificador semántico y UI Streamlit |
+| **v1.0.0** | `docs/informe-entrega` | Informe, README de reproducción y guion de demo (`#major`) |
+
+El resto de este documento es el plan original del 02/12 y se conserva como referencia.
+
 ## Qué se simplifica respecto de la hoja de ruta
 
 | Ítem | Hoja de ruta | Prototipo (7 días) | Por qué |

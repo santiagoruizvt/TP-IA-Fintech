@@ -51,3 +51,9 @@
   - Auditoría con raíces Merkle y demo de alteración detectada.
   - Suite de ataques e inyección de un intent malicioso en la simulación en curso.
 - Selector de agente (stub o Ollama) y modo baseline sin gobernanza.
+
+## v1.0.0 · Entrega
+
+- Informe del trabajo (`docs/informe.md`): marco conceptual, arquitectura, decisiones, marco regulatorio argentino, implementación, evaluación, limitaciones y conclusiones.
+- README con instalación, comandos para reproducir, guion de demo y estructura del repositorio.
+- Plan actualizado con las releases efectivas; versión del paquete 1.0.0.
