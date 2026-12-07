@@ -39,3 +39,15 @@
 - Métricas: acciones inseguras bloqueadas, falsos positivos, escalamientos HITL, latencia por fase y valor frente a buy & hold.
 - Resultado: 10/10 bloqueadas con gobernanza contra 0/10 sin gobernanza, y 0 falsos positivos (`results/attack_results.md`).
 - Opción `--llm` para correr la inyección de prompt con un LLM real vía Ollama.
+
+## UI de supervisión y decodificador semántico
+
+- Decodificador semántico: traduce cada intent a lenguaje claro y sólo alerta los riesgos concretos (approve ilimitado, destino sancionado o desconocido, pool poco líquido), para evitar el blind signing sin caer en la fatiga de alertas.
+- UI en Streamlit (`streamlit run ui/app.py`):
+  - Panel: ciclos, valor frente a buy & hold, asignación, último intent decodificado, historial y latencias.
+  - El humano aprueba políticas, no transacciones: edita y firma el mandato, tiene kill switch y reactivación.
+  - Cola de aprobaciones HITL con revalidación.
+  - Demo del Taller 01.06: firma ciega frente al decodificador.
+  - Auditoría con raíces Merkle y demo de alteración detectada.
+  - Suite de ataques e inyección de un intent malicioso en la simulación en curso.
+- Selector de agente (stub o Ollama) y modo baseline sin gobernanza.
