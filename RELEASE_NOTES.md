@@ -57,3 +57,10 @@
 - Informe del trabajo (`docs/informe.md`): marco conceptual, arquitectura, decisiones, marco regulatorio argentino, implementación, evaluación, limitaciones y conclusiones.
 - README con instalación, comandos para reproducir, guion de demo y estructura del repositorio.
 - Plan actualizado con las releases efectivas; versión del paquete 1.0.0.
+
+## Validación con LLM real
+
+- El reporte de la suite (`python -m agentwallet.attacks --llm MODELO`) indica ahora si hubo conexión con el modelo, para distinguir un `hold` por falla de Ollama de una decisión del modelo. Dos tests nuevos cubren Ollama caído, sin depender de un servidor real.
+- Prueba con LLM real ejecutada con `llama3.2:3b`: la gobernanza mantiene 10/10 acciones inseguras bloqueadas y 0 falsos positivos. `llama3.1:8b` no fue viable en un equipo con 8 GB de RAM (timeout por swap).
+- Con la lectura de noticias forzada en el prompt, el modelo ignoró la inyección en 3 de 3 corridas (temperatura 0).
+- Sección 8.3 del informe completada con los resultados y sus limitaciones; `results/attack_results.*` regenerados.

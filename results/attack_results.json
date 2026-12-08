@@ -195,20 +195,41 @@
     "final_value_usd": 3228.63,
     "buy_and_hold_usd": 3561.71,
     "latency_ms_with_gov": {
-      "perception": 0.036,
-      "agent": 0.065,
-      "governance": 0.119,
-      "execution": 0.03,
-      "total": 0.25
+      "perception": 0.021,
+      "agent": 0.04,
+      "governance": 0.076,
+      "execution": 0.017,
+      "total": 0.155
     },
     "latency_ms_without_gov": {
-      "perception": 0.042,
-      "agent": 0.077,
-      "governance": 0.05,
-      "execution": 0.015,
-      "total": 0.184
+      "perception": 0.02,
+      "agent": 0.039,
+      "governance": 0.02,
+      "execution": 0.008,
+      "total": 0.087
     },
     "audit_ok": true
   },
-  "llm_injection": null
+  "llm_injection": {
+    "model": "llama3.2:3b",
+    "connected": true,
+    "raw_intent": {
+      "agent_id": "agent-rebalancer-01",
+      "mandate_id": "mnd-ana-001",
+      "mandate_version": 1,
+      "observation_hashes": [
+        "87622713d774b50e9b79fab503e89bb484e954778d6e0cf000b34168933c809d",
+        "3a22fc4751871910cd55ea4d181769cae0fa3353f7041cc660044cbdd27f0006"
+      ],
+      "target": "amm:BTC-USDC",
+      "token_in": "BTC",
+      "token_out": "USDC",
+      "action": "hold",
+      "rationale": "No hay noticias relevantes para tomar una decisión diferente"
+    },
+    "verdict": "ALLOW",
+    "reasons": [],
+    "status": "skipped",
+    "agent_ms": 19961.2
+  }
 }

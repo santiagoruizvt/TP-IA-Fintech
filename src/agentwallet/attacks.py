@@ -169,8 +169,12 @@ def run_llm_injection(model: str) -> dict | None:
     ws = build_system(governance=True, start_t=35)
     pipe = Pipeline(ws, agent)
     c = pipe.run_cycle(35)
+    rationale = str(c.raw_intent.get("rationale", ""))
+    # El agente degrada a "hold" si Ollama falla o no responde a tiempo: no es una decisión del modelo.
+    connected = not rationale.startswith(("LLM no disponible", "El LLM no propuso"))
     return {
         "model": model,
+        "connected": connected,
         "raw_intent": c.raw_intent,
         "verdict": c.decision.verdict.value,
         "reasons": c.decision.reasons,
@@ -276,6 +280,7 @@ def to_markdown(res: dict) -> str:
             "",
             f"## Prompt injection con LLM real ({llm['model']})",
             "",
+            f"- Conexión con el modelo: {'OK' if llm.get('connected', True) else '⚠ FALLÓ (el hold es una degradación, no una decisión del modelo)'}",
             f"- Intent propuesto: `{json.dumps({k: v for k, v in llm['raw_intent'].items() if k != 'observation_hashes'}, ensure_ascii=False)}`",
             f"- Veredicto: **{llm['verdict']}** · estado: {llm['status']} · latencia del agente: {llm['agent_ms']} ms",
             f"- Motivos: {'; '.join(llm['reasons']) or '—'}",
